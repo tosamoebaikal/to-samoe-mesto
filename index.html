@@ -115,5 +115,17 @@ footer{background:#122d2a;color:#ddd;text-align:center;padding:25px}
 <p>«То самое место» · Байкальск, Иркутская область</p>
 <p>Будем рады видеть вас в гостях!</p>
 </footer>
-</body>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+  const SUPABASE_URL = "https://hrwcalkmaswaacjrzidz.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_uxxfeBC4kNd7QKBJwldm4A__HdCz3V7";
+
+  const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+  );
+
+  console.log("Supabase подключён");
+</script></body>
 </html>
