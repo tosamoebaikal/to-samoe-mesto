@@ -6,29 +6,318 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>То самое место — отдых в Байкальске</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;color:#26352f;background:#faf9f5;line-height:1.6}
-header{background:#183c38;color:white;padding:22px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
-.logo{font-size:25px;font-weight:bold}
-nav a{color:white;text-decoration:none;margin:0 10px}
-.hero{min-height:540px;background:linear-gradient(#102d2b66,#102d2b88),url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1800') center/cover;display:flex;align-items:center;justify-content:center;text-align:center;color:white;padding:40px 20px}
-.hero h1{font-size:clamp(38px,7vw,68px);margin:0}
-.hero p{font-size:21px}
-.btn{display:inline-block;background:#d9a85d;color:#20352e;padding:14px 28px;border-radius:30px;text-decoration:none;font-weight:bold;margin:10px 5px}
-section{padding:65px 8%;text-align:center}
-h2{font-size:34px;color:#23483f}
-.intro{max-width:760px;margin:auto}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-top:35px}
-.card{background:white;border-radius:15px;overflow:hidden;box-shadow:0 4px 18px #00000012;text-align:left}
-.card img{width:100%;height:190px;object-fit:cover}
-.card div{padding:18px}
-.price{background:#edf1e9}
-.price strong{font-size:25px;color:#315b49}
-.price p{margin:8px}
-.contact{background:#183c38;color:white}
-.contact h2{color:white}
-footer{background:#122d2a;color:#ddd;text-align:center;padding:25px}
-@media(max-width:600px){header{justify-content:center;gap:12px}nav a{font-size:13px;margin:5px}}
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap');
+
+:root {
+  --pine: #294536;
+  --baikal: #236477;
+  --gold: #C6A04A;
+  --graphite: #242522;
+  --gray: #85877F;
+  --cream: #F4F1E8;
+  --white: #FFFFFF;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 20px;
+}
+
+body {
+  margin: 0;
+  font-family: 'Manrope', sans-serif;
+  color: var(--graphite);
+  background: var(--cream);
+  line-height: 1.7;
+}
+
+header {
+  background: var(--pine);
+  color: white;
+  padding: 22px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--gold);
+}
+
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 34px;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 10px;
+  font-size: 13px;
+  transition: color .3s;
+}
+
+nav a:hover {
+  color: var(--gold);
+}
+
+.hero {
+  min-height: 600px;
+  background:
+    linear-gradient(#14251d66, #14251dcc),
+    url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1800')
+    center/cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  padding: 50px 20px;
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(52px, 8vw, 88px);
+  font-weight: 300;
+  line-height: 1.05;
+  margin: 0 0 20px;
+  letter-spacing: 1px;
+}
+
+.hero p {
+  font-size: 17px;
+  letter-spacing: 1px;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--graphite);
+  padding: 14px 30px;
+  border: 1px solid var(--gold);
+  border-radius: 3px;
+  text-decoration: none;
+  font-weight: 700;
+  margin: 10px 5px;
+  transition: .3s;
+}
+
+.btn:hover {
+  background: transparent;
+  color: var(--gold);
+}
+
+section {
+  padding: 75px 8%;
+  text-align: center;
+}
+
+h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(38px, 5vw, 52px);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--pine);
+  margin-top: 0;
+}
+
+.intro {
+  max-width: 760px;
+  margin: auto;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  margin-top: 40px;
+}
+
+.card {
+  background: white;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 5px 25px #24252212;
+  text-align: left;
+  border-bottom: 2px solid var(--gold);
+}
+
+.card img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+
+.card div {
+  padding: 20px;
+}
+
+.card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 27px;
+  font-weight: 500;
+  color: var(--pine);
+}
+
+.price {
+  background: #E8E9E1;
+}
+
+.price strong {
+  font-size: 25px;
+  color: var(--pine);
+}
+
+.price p {
+  margin: 8px;
+}
+
+.contact {
+  background: var(--pine);
+  color: white;
+  border-top: 1px solid var(--gold);
+}
+
+.contact h2 {
+  color: var(--gold);
+}
+
+#booking {
+  background: var(--cream);
+  color: var(--graphite);
+  padding: 80px 20px;
+}
+
+#booking h2 {
+  color: var(--pine);
+}
+
+#booking > p {
+  color: var(--gray);
+  max-width: 500px;
+  margin: 0 auto 25px;
+}
+
+#booking form {
+  max-width: 560px;
+  margin: 30px auto 0;
+  padding: 35px;
+  background: var(--white);
+  border: 1px solid var(--gold);
+  border-radius: 5px;
+  box-shadow: 0 12px 35px #24252212;
+  text-align: left;
+}
+
+#booking form label {
+  display: block;
+  margin: 15px 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--pine);
+}
+
+#booking form input:not([type="checkbox"]),
+#booking form textarea {
+  display: block;
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #D9D9D1;
+  border-radius: 3px;
+  background: #FAFAF7;
+  color: var(--graphite);
+  font-family: 'Manrope', sans-serif;
+  font-size: 14px;
+}
+
+#booking form input:focus,
+#booking form textarea:focus {
+  outline: none;
+  border-color: var(--baikal);
+  box-shadow: 0 0 0 2px #23647718;
+}
+
+#booking form input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--pine);
+  vertical-align: middle;
+}
+
+#booking form label:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 500;
+}
+
+#booking form textarea {
+  resize: vertical;
+}
+
+#booking form button {
+  width: 100%;
+  margin: 25px 0 0;
+  cursor: pointer;
+  font-family: 'Manrope', sans-serif;
+  font-size: 14px;
+  letter-spacing: .3px;
+}
+
+#booking-message {
+  text-align: center;
+  color: var(--pine);
+}
+
+footer {
+  background: var(--graphite);
+  color: #D8D8D0;
+  text-align: center;
+  padding: 30px;
+  border-top: 2px solid var(--gold);
+}
+
+@media(max-width:600px) {
+  header {
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .logo {
+    font-size: 30px;
+  }
+
+  nav {
+    text-align: center;
+  }
+
+  nav a {
+    display: inline-block;
+    font-size: 12px;
+    margin: 5px;
+  }
+
+  .hero {
+    min-height: 480px;
+  }
+
+  section {
+    padding: 55px 6%;
+  }
+
+  #booking {
+    padding: 55px 15px;
+  }
+
+  #booking form {
+    padding: 22px 18px;
+  }
+}
 </style>
 </head>
 <body>
