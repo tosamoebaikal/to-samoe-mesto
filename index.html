@@ -399,7 +399,28 @@ footer {
   <h2>Забронировать домик</h2>
 
   <p>Оставьте заявку, и мы свяжемся с вами.</p>
+<div class="availability-calendar">
+  <div class="calendar-heading">
+    <button type="button" id="calendar-prev" aria-label="Предыдущий месяц">‹</button>
+    <h3 id="calendar-month">Загрузка календаря...</h3>
+    <button type="button" id="calendar-next" aria-label="Следующий месяц">›</button>
+  </div>
 
+  <div class="calendar-legend">
+    <span><i class="free-dot"></i> Свободно</span>
+    <span><i class="booked-dot"></i> Забронировано</span>
+    <span><i class="selected-dot"></i> Выбрано</span>
+  </div>
+
+  <div class="calendar-weekdays">
+    <span>Пн</span><span>Вт</span><span>Ср</span>
+    <span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+  </div>
+
+  <div id="calendar-days" class="calendar-days"></div>
+
+  <p id="calendar-selection">Выберите дату заезда, затем дату выезда.</p>
+</div>
   <form id="booking-form">
 
     <label>Дата заезда</label>
