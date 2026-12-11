@@ -727,7 +727,86 @@ function selectCalendarDate(dateString) {
   renderCalendar();
 }
 
+function updatePrice() {
+  const priceBox = document.getElementById("calendar-price");
+
+  if (!checkInDate || !checkOutDate) {
+    priceBox.style.display = "none";
+    return;
+  }
+
+  const holidays = [
+    ["2026-12-31", "2027-01-10", 18000],
+    ["2027-02-20", "2027-02-23", 15000],
+    ["2027-03-06", "2027-03-08", 15000],
+    ["2027-04-30", "2027-05-02", 15000],
+    ["2027-05-07", "2027-05-10", 15000],
+    ["2027-06-11", "2027-06-14", 15000],
+    ["2027-11-04", "2027-11-07", 12000],
+    ["2027-12-29", "2028-01-09", 20000]
+  ];
+
+  let baseTotal = 0;
+  let nights = 0;
+
+  const start = new Date(checkInDate + "T12:00:00");
+  const end = new Date(checkOutDate + "T12:00:00");
+
+  while (start < end) {
+    const dateString = formatDate(start);
+
+    let rate = null;
+
+    for (const holiday of holidays) {
+      if (dateString >= holiday[0] && dateString <= holiday[1]) {
+        rate = holiday[2];
+        break;
+      }
+    }
+
+    if (rate === null) {
+      const weekday = start.getDay();
+      rate = (weekday === 5 || weekday === 6) ? 12000 : 10000;
+    }
+
+    baseTotal += rate;
+    nights++;
+    start.setDate(start.getDate() + 1);
+  }
+
+  const extraBed = document.getElementById("extra-bed").checked;
+  const extraTotal = extraBed ? nights * 2500 : 0;
+  const grandTotal = baseTotal + extraTotal;
+  const prepayment = Math.round(grandTotal * 0.30);
+
+  const rubles = value =>
+    value.toLocaleString("ru-RU") + " ₽";
+
+  document.getElementById("price-nights").textContent = nights;
+  document.getElementById("price-total").textContent = rubles(baseTotal);
+  document.getElementById("price-extra").textContent = rubles(extraTotal);
+  document.getElementById("price-grand").textContent = rubles(grandTotal);
+  document.getElementById("price-prepayment").textContent = rubles(prepayment);
+
+  priceBox.style.display = "block";
+}
+
 function updateCalendarSelection() {
+  if (checkInDate && checkOutDate) {
+    calendarSelection.textContent =
+      `Заезд: ${checkInDate} · Выезд: ${checkOutDate}`;
+  } else if (checkInDate) {
+    calendarSelection.textContent =
+      `Заезд: ${checkInDate}. Теперь выберите дату выезда.`;
+  } else {
+    calendarSelection.textContent =
+      "Выберите дату заезда, затем дату выезда.";
+  }
+
+  updatePrice();
+}
+
+document.getElementById("extra-bed").addEventListener("change", updatePrice);{
   if (checkInDate && checkOutDate) {
     calendarSelection.textContent =
       `Заезд: ${checkInDate} · Выезд: ${checkOutDate}`;
