@@ -881,19 +881,11 @@ bookingForm.reset();
 message.textContent =
   "Заявка отправлена! Спасибо. Мы свяжемся с вами для подтверждения бронирования.";
 
-if (notificationError) {
-  console.error("Ошибка уведомления Telegram:", notificationError);
-}
-
-      bookingForm.reset();
-      message.textContent =
-        "Заявка отправлена! Спасибо. Мы свяжемся с вами для подтверждения бронирования.";
-
-    } catch (error) {
-      console.error("Ошибка бронирования:", error);
-      message.textContent =
-        "Не удалось отправить заявку. Попробуйте ещё раз или позвоните нам: 8 950 066-71-71.";
-    } finally {
+} catch (error) {
+  console.error("Ошибка бронирования:", error);
+  message.textContent =
+    "Ошибка отправки: " +
+    (error instanceof Error ? error.message : String(error));  } finally {
       button.disabled = false;
       button.textContent = "Отправить заявку";
     }
