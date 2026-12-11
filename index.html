@@ -612,6 +612,132 @@ footer {
   );
 
   console.log("Supabase подключён");
+  const calendarDays = document.getElementById("calendar-days");
+const calendarMonth = document.getElementById("calendar-month");
+const calendarSelection = document.getElementById("calendar-selection");
+
+let bookedDates = [];
+let calendarDate = new Date();
+calendarDate.setDate(1);
+
+let checkInDate = null;
+let checkOutDate = null;
+
+async function loadBookedDates() {
+  const { data, error } = await supabaseClient.rpc("get_booked_dates");
+
+  if (error) {
+    console.error("Ошибка загрузки занятых дат:", error);
+    calendarSelection.textContent = "Не удалось загрузить календарь. Попробуйте обновить страницу.";
+    return;
+  }
+
+  bookedDates = (data || []).map(item => item.booked_date);
+  renderCalendar();
+}
+
+function formatDate(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+function renderCalendar() {
+  if (!calendarDays) return;
+
+  const year = calendarDate.getFullYear();
+  const month = calendarDate.getMonth();
+
+  calendarMonth.textContent = new Intl.DateTimeFormat("ru-RU", {
+    month: "long",
+    year: "numeric"
+  }).format(calendarDate);
+
+  calendarDays.innerHTML = "";
+
+  const firstDay = new Date(year, month, 1);
+  const offset = (firstDay.getDay() + 6) % 7;
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+  for (let i = 0; i < offset; i++) {
+    calendarDays.appendChild(document.createElement("span"));
+  }
+
+  for (let day = 1; day <= daysInMonth; day++) {
+    const date = new Date(year, month, day);
+    const dateString = formatDate(date);
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.textContent = day;
+
+    const isBooked = bookedDates.includes(dateString);
+    const isSelected =
+      dateString === checkInDate || dateString === checkOutDate;
+
+    if (isBooked) button.classList.add("booked");
+    if (isSelected) button.classList.add("selected");
+
+    button.addEventListener("click", () => selectCalendarDate(dateString));
+    calendarDays.appendChild(button);
+  }
+
+  updateCalendarSelection();
+}
+
+function selectCalendarDate(dateString) {
+  const isBooked = bookedDates.includes(dateString);
+
+  if (!checkInDate || checkOutDate || dateString <= checkInDate) {
+    if (isBooked) return;
+
+    checkInDate = dateString;
+    checkOutDate = null;
+  } else {
+    const hasBookedNight = bookedDates.some(date =>
+      date >= checkInDate && date < dateString
+    );
+
+    if (hasBookedNight) {
+      calendarSelection.textContent =
+        "В выбранном промежутке есть занятые даты. Выберите другой заезд.";
+      return;
+    }
+
+    checkOutDate = dateString;
+  }
+
+  document.getElementById("check-in").value = checkInDate || "";
+  document.getElementById("check-out").value = checkOutDate || "";
+
+  renderCalendar();
+}
+
+function updateCalendarSelection() {
+  if (checkInDate && checkOutDate) {
+    calendarSelection.textContent =
+      `Заезд: ${checkInDate} · Выезд: ${checkOutDate}`;
+  } else if (checkInDate) {
+    calendarSelection.textContent =
+      `Заезд: ${checkInDate}. Теперь выберите дату выезда.`;
+  } else {
+    calendarSelection.textContent =
+      "Выберите дату заезда, затем дату выезда.";
+  }
+}
+
+document.getElementById("calendar-prev").addEventListener("click", () => {
+  calendarDate.setMonth(calendarDate.getMonth() - 1);
+  renderCalendar();
+});
+
+document.getElementById("calendar-next").addEventListener("click", () => {
+  calendarDate.setMonth(calendarDate.getMonth() + 1);
+  renderCalendar();
+});
+
+loadBookedDates();
 
 const bookingForm = document.getElementById("booking-form");
 
