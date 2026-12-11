@@ -105,12 +105,64 @@ footer{background:#122d2a;color:#ddd;text-align:center;padding:25px}
 <p>Баня и чан не входят в стоимость проживания и доступны также внешним посетителям.</p>
 </section>
 
-<section id="contact" class="contact">
-<h2>Забронируйте свой отдых</h2>
-<p>Свяжитесь с нами, чтобы узнать свободные даты и забронировать домик.</p>
-<a class="btn" href="tel:+79500667171">Позвонить: 8 950 066-71-71</a>
-</section>
+<section id="booking" class="contact">
 
+  <h2>Забронировать домик</h2>
+
+  <p>Оставьте заявку, и мы свяжемся с вами.</p>
+
+  <form id="booking-form">
+
+    <label>Дата заезда</label>
+
+    <input type="date" id="check-in" required>
+
+    <label>Дата выезда</label>
+
+    <input type="date" id="check-out" required>
+
+    <label>Взрослые</label>
+
+    <input type="number" id="adults" min="1" max="5" value="2" required>
+
+    <label>Дети</label>
+
+    <input type="number" id="children" min="0" max="5" value="0" required>
+
+    <label>
+
+      <input type="checkbox" id="extra-bed">
+
+      Дополнительное место (+2 500 ₽ за ночь)
+
+    </label>
+
+    <label>Фамилия</label>
+
+    <input type="text" id="last-name" required>
+
+    <label>Имя</label>
+
+    <input type="text" id="first-name" required>
+
+    <label>Отчество (необязательно)</label>
+
+    <input type="text" id="middle-name">
+
+    <label>Телефон</label>
+
+    <input type="tel" id="phone" placeholder="+7..." required>
+
+    <label>Комментарий</label>
+
+    <textarea id="comment" rows="3"></textarea>
+
+    <button class="btn" type="submit">Отправить заявку</button>
+
+    <p id="booking-message" role="status"></p>
+
+  </form>
+</section>
 <footer>
 <p>«То самое место» · Байкальск, Иркутская область</p>
 <p>Будем рады видеть вас в гостях!</p>
