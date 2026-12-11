@@ -468,5 +468,63 @@ footer {
   );
 
   console.log("Supabase подключён");
+
+const bookingForm = document.getElementById("booking-form");
+
+if (bookingForm) {
+  bookingForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const message = document.getElementById("booking-message");
+    const button = bookingForm.querySelector('button[type="submit"]');
+
+    const checkIn = document.getElementById("check-in").value;
+    const checkOut = document.getElementById("check-out").value;
+
+    if (checkOut <= checkIn) {
+      message.textContent = "Дата выезда должна быть позже даты заезда.";
+      return;
+    }
+
+    const data = {
+      last_name: document.getElementById("last-name").value.trim(),
+      first_name: document.getElementById("first-name").value.trim(),
+      middle_name: document.getElementById("middle-name").value.trim() || null,
+      phone: document.getElementById("phone").value.trim(),
+      adults: Number(document.getElementById("adults").value),
+      children: Number(document.getElementById("children").value),
+      extra_bed: document.getElementById("extra-bed").checked,
+      check_in: checkIn,
+      check_out: checkOut,
+      comment: document.getElementById("comment").value.trim() || null,
+      status: "new"
+    };
+
+    button.disabled = true;
+    button.textContent = "Отправляем...";
+    message.textContent = "";
+
+    try {
+      const { error } = await supabaseClient
+        .from("bookings")
+        .insert([data]);
+
+      if (error) throw error;
+
+      bookingForm.reset();
+      message.textContent =
+        "Заявка отправлена! Спасибо. Мы свяжемся с вами для подтверждения бронирования.";
+
+    } catch (error) {
+      console.error("Ошибка бронирования:", error);
+      message.textContent =
+        "Не удалось отправить заявку. Попробуйте ещё раз или позвоните нам: 8 950 066-71-71.";
+    } finally {
+      button.disabled = false;
+      button.textContent = "Отправить заявку";
+    }
+  });
+}
+
 </script></body>
 </html>
