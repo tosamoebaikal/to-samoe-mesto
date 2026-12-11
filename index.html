@@ -870,11 +870,22 @@ if (bookingForm) {
     message.textContent = "";
 
     try {
-      const { error } = await supabaseClient
-        .from("bookings")
-        .insert([data]);
+      const { data: booking, error } = await supabaseClient
+  .from("bookings")
+  .insert([data])
+  .select("id")
+  .single();
 
-      if (error) throw error;
+if (error) throw error;
+
+const { error: notificationError } =
+  await supabaseClient.functions.invoke("notify-booking", {
+    body: { bookingId: booking.id },
+  });
+
+if (notificationError) {
+  console.error("Ошибка уведомления Telegram:", notificationError);
+}
 
       bookingForm.reset();
       message.textContent =
